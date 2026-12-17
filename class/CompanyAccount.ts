@@ -6,7 +6,10 @@ export class CompanyAccount extends DioAccount {
     super(name, accountNumber)
   }
 
-  getLoan = (): void => {
-    console.log('Voce pegou um empréstimo')
+  getLoan = (getLoanValue: number): void => {
+    if(this.validateStatus() === true && getLoanValue > 0){
+      this.balance += getLoanValue
+    }
+    console.log('Voce pegou um empréstimo de R$', getLoanValue)
   }
 }

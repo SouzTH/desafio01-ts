@@ -1,7 +1,8 @@
 export abstract class DioAccount {
-  private name: string
+  
+  private  readonly name: string
   private readonly accountNumber: number
-  balance: number = 0
+  protected balance: number = 0
   private status: boolean = true
 
   constructor(name: string, accountNumber: number){
@@ -9,30 +10,37 @@ export abstract class DioAccount {
     this.accountNumber = accountNumber
   }
 
-  setName = (name: string): void => {
-    this.name = name
-    console.log('Nome alterado com sucesso!')
+  getAccountNumber = (): number => {
+    return this.accountNumber
+  }
+
+  setStatus = (status: boolean): void => {
+    this.status = status
   }
 
   getName = (): string => {
     return this.name
   }
 
-  deposit = (): void => {
-    if(this.validateStatus()){
-      console.log('Voce depositou')
+  deposit = (depositValue: number): void => {
+    if(this.validateStatus() === true && depositValue > 0){
+      this.balance += depositValue
+      console.log('Voce depositou R$', depositValue)
     }
   }
 
-  withdraw = (): void => {
-    console.log('Voce sacou')
-  }
-
   getBalance = (): void => {
-    console.log(this.balance)
+    console.log('Seu saldo é: R$', this.balance)
+  }
+  
+  withdraw = (withdrawValue: number): void => {
+    if(this.validateStatus() === true && this.balance >= withdrawValue){
+      this.balance -= withdrawValue
+    }
+    console.log('Voce sacou R$', withdrawValue)
   }
 
-  private validateStatus = (): boolean => {
+  protected validateStatus = (): boolean => {
     if (this.status) {
       return this.status
     }
